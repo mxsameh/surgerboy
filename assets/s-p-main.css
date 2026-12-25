@@ -1,0 +1,124 @@
+.p {
+  padding-top: 40px;
+}
+.s-video {
+  /* padding-inline: var(--p-i); */
+  width: 75%;
+  margin-inline: auto;
+}
+.s-video figure {
+  aspect-ratio: 9/16;
+  overflow: hidden;
+  background-color: #e5e5e5;
+  @media (width>768px) {
+    aspect-ratio: 16/9;
+  }
+}
+.s-video video:first-child {
+  display: none;
+  @media (width>768px) {
+    display: block;
+  }
+}
+.s-video video:last-child {
+  @media (width>768px) {
+    display: none;
+  }
+}
+
+.s-video h3 {
+  margin-top: 24px;
+  font-size: 12px;
+  font-weight: 400;
+}
+/* Desktop */
+.d-video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.m-video {
+  display: none;
+}
+
+/* Mobile */
+@media screen and (max-width: 749px) {
+  .d-video {
+    display: none !important;
+  }
+
+  .m-video {
+    display: block !important;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+/* Desktop */
+@media screen and (min-width: 750px) {
+  .d-video {
+    display: block !important;
+  }
+
+  .m-video {
+    display: none !important;
+  }
+}
+
+/* Full-screen homepage hero + transparent header */
+
+#shopify-section-header {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: transparent !important;
+}
+
+#shopify-section-header header,
+#shopify-section-header .header {
+  background: transparent !important;
+}
+
+.p {
+  width: 100vw;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.s-video {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.s-video > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.s-video figure {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.s-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.s-video h3 {
+  position: absolute;
+  margin: 0;
+}

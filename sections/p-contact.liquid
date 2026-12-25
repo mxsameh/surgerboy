@@ -1,0 +1,22 @@
+{{ 's-p-contact.css' | asset_url | stylesheet_tag }}
+
+<div class="p">
+  <h1>CONTACT</h1>
+  <ul>
+    <li>
+      <h3>ADDRESS</h3>
+      <p>Cairo, Egypt</p>
+    </li>
+    <li>
+      <h3>EMAIL</h3>
+      <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>
+    </li>
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "contact",
+  "settings": []
+}
+{% endschema %}

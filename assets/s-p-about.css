@@ -1,0 +1,25 @@
+.p {
+  height: calc(100vh - var(--h-h) - var(--f-h) - 40px);
+  height: calc(100dvh - var(--h-h) - var(--f-h) - 40px);
+  padding-inline: var(--p-i);
+  padding-top: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  @media (width < 770px) {
+    height: unset;
+    padding-top: 100px;
+    padding-bottom: 80px;
+  }
+}
+
+.p p {
+  font-size: 14px;
+  text-align: center;
+  line-height: 140%;
+  margin-inline: auto;
+  max-width: 650px;
+  @media (width < 770px) {
+    text-align: justify;
+  }
+}

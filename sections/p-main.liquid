@@ -1,0 +1,62 @@
+{{ 's-p-main.css' | asset_url | stylesheet_tag }}
+
+<div class="p">
+  <section class="s-video">
+
+    <a href="{{ section.settings.collection_url }}">
+      <figure>
+
+        {% if section.settings.d_image != blank %}
+          {{
+            section.settings.d_image
+            | image_url: width: 2400
+            | image_tag: class: 'd-video', loading: 'eager'
+          }}
+        {% endif %}
+
+        {% if section.settings.m_image != blank %}
+          {{
+            section.settings.m_image
+            | image_url: width: 1080
+            | image_tag: class: 'm-video', loading: 'eager'
+          }}
+        {% endif %}
+
+      </figure>
+    </a>
+
+    <h3>
+      {{ section.settings.title | link_to: section.settings.collection_url }}
+    </h3>
+
+  </section>
+</div>
+
+
+{% schema %}
+{
+  "name": "main",
+  "settings": [
+    {
+      "id": "d_image",
+      "label": "Desktop Image",
+      "type": "image_picker"
+    },
+    {
+      "id": "m_image",
+      "label": "Mobile Image",
+      "type": "image_picker"
+    },
+    {
+      "id": "collection_url",
+      "label": "Collection URL",
+      "type": "url"
+    },
+    {
+      "id": "title",
+      "label": "Title",
+      "type": "text"
+    }
+  ]
+}
+{% endschema %}

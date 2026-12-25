@@ -1,0 +1,23 @@
+:root {
+  --h-h: 56px;
+  --f-h: 315px;
+  --p-i: 20px;
+  @media (width > 1024px) {
+    --h-h: 54px;
+    --p-i: 40px;
+    --f-h: 192px;
+  }
+}
+.h-s {
+  overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.d-n {
+  display: none !important;
+}
+
+.s-s {
+  height: 100vh;
+  overflow: hidden;
+}

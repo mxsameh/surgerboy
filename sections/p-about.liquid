@@ -1,0 +1,12 @@
+{{ 's-p-about.css' | asset_url | stylesheet_tag }}
+
+<div class="p">
+  <p>{{ shop.description }}</p>
+</div>
+
+{% schema %}
+{
+  "name": "contact",
+  "settings": []
+}
+{% endschema %}

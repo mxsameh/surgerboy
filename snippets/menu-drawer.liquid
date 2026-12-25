@@ -1,0 +1,49 @@
+<div id="menu-drawer" class="d-n">
+
+  <div class="menu-drawer-top">
+    <span class="menu-drawer-label">Menu</span>
+
+    <button id="menu-drawer-close" type="button" aria-label="Close menu">
+      ×
+    </button>
+  </div>
+
+  <nav>
+    {% for link in linklists['main-menu'].links -%}
+      {% liquid
+        assign has_links = false
+        if link.links.size > 0
+          assign has_links = true
+        endif
+      %}
+
+      <div class="d_item {%if has_links %}has-dd{% endif %}">
+        <div class="d_item-h">
+          <a
+  href="{{ link.url }}"
+  style="text-transform: none !important; font-variant-caps: normal !important;"
+>
+  {{ link.title | downcase | capitalize }}
+</a>
+          {% if has_links %}
+            <button>
+              {{ 'i-plus.svg' | inline_asset_content }}
+            </button>
+          {% endif %}
+        </div>
+
+        {% if has_links %}
+          <div class="d_dd">
+            <ul >
+              {% for child_link in link.links %}
+                <li>
+                  {{ child_link.title | link_to: child_link.url }}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
+    {%- endfor %}
+  </nav>
+</div>
